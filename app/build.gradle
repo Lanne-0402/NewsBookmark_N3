@@ -9,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.example.newsbookmark_n3"
+        applicationId "com.ptithcm.newsbookmark_n3"
         minSdk 27
         targetSdk 37
         versionCode 1

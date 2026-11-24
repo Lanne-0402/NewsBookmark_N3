@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
     public void useAppContext() {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        assertEquals("com.example.newsbookmark_n3", appContext.getPackageName());
+        assertEquals("com.ptithcm.newsbookmark_n3", appContext.getPackageName());
     }
 }
