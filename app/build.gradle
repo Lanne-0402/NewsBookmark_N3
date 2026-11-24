@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'com.example.newsbookmark_n3'
+    namespace 'com.ptithcm.newsbookmark_n3'
     compileSdk {
         version = release(37)
     }

@@ -1,4 +1,4 @@
-package com.example.newsbookmark_n3;
+package com.ptithcm.newsbookmark_n3;
 
 import android.content.Context;
 
