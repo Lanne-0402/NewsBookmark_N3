@@ -58,11 +58,11 @@ public class BaiBao implements Serializable {
         this.linkBaiViet = linkBaiViet;
     }
 
-    public String getGhiChu() {
+    public String getGhiChuCaNhan() {
         return ghiChu;
     }
 
-    public void setGhiChu(String ghiChu) {
+    public void setGhiChuCaNhan(String ghiChu) {
         this.ghiChu = ghiChu;
     }
 

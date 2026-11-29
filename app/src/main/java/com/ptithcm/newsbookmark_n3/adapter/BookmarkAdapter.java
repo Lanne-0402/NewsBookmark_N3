@@ -65,9 +65,9 @@ public class BookmarkAdapter extends BaseAdapter {
         tvNgay.setText(baiBao.getNgayDang());
         String tenDanhMuc = (mapDanhMuc != null) ? mapDanhMuc.get(baiBao.getDanhMucId()) : null;
         tvDanhMuc.setText(tenDanhMuc != null ? tenDanhMuc : "Chưa phân loại");
-        if(baiBao.getGhiChu() != null && !baiBao.getGhiChu().trim().isEmpty()){
+        if(baiBao.getGhiChuCaNhan() != null && !baiBao.getGhiChuCaNhan().trim().isEmpty()){
             tvGhiChu.setVisibility(View.VISIBLE);
-            tvGhiChu.setText(baiBao.getGhiChu());
+            tvGhiChu.setText(baiBao.getGhiChuCaNhan());
         } else {
           tvGhiChu.setVisibility(View.GONE);
         }
