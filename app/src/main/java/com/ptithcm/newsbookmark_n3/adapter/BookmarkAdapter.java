@@ -29,8 +29,8 @@ public class BookmarkAdapter extends BaseAdapter {
     }
 
     public interface OnBookmarkActionListener{
-        void onSuaGhiChu(BaiBao baibao);
-        void onXoa(BaiBao baibao);
+        void onSuaGhiChu(BaiBao baiBao);
+        void onXoa(BaiBao baiBao);
     }
 
     @Override
