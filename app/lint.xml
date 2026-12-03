@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Chỉ bỏ cảnh báo từ nhánh NotificationAction không được dùng của Picasso 2.8.
+         Ứng dụng chỉ tải ảnh vào ImageView, không gửi thông báo. -->
+    <issue id="NotificationPermission">
+        <ignore regexp="com\.squareup\.picasso\.RemoteViewsAction\.NotificationAction" />
+    </issue>
+</lint>

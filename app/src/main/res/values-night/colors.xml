@@ -1,0 +1,10 @@
+<resources>
+    <color name="color_primary">#F09AAA</color>
+    <color name="color_primary_dark">#A52B3D</color>
+    <color name="color_background">#14171C</color>
+    <color name="color_surface">#20242C</color>
+    <color name="color_text">#F2F4F7</color>
+    <color name="color_muted">#AFB8C7</color>
+    <color name="color_border">#3C4350</color>
+    <color name="color_accent_surface">#3C2630</color>
+</resources>
