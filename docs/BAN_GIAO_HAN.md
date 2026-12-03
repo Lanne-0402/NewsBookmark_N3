@@ -128,7 +128,7 @@ Toàn cần giữ cả `moTa` và `ngayLuu` khi đọc/ghi. Nếu tìm kiếm tr
 
 ## Nhánh Git và ghép code
 
-Nhánh bàn giao: `codex/han-online-handoff`. Hân đưa code lên nhánh này để nhóm kiểm tra trước khi nhập vào `master`.
+Nhánh bàn giao: `han/login-navigation-online`. Hân đưa code lên nhánh này để nhóm kiểm tra trước khi nhập vào `master`.
 
 Với Toàn đang làm ở nhánh `toan/bookmark`, lưu hoặc commit công việc trước, lấy cập nhật từ GitHub rồi ghép nhánh Hân vào nhánh của mình. Nếu có xung đột ở `BaiBao`, giữ model đầy đủ với cả hai tên getter ghi chú. Giữ triển khai BookmarkFragment và BaiBaoDAO của Toàn; không thay chúng bằng bản khung.
 

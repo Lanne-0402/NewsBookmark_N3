@@ -2,7 +2,7 @@
 
 Ứng dụng Android đọc tin VnExpress và quản lý bài viết đã lưu, viết bằng Java và XML theo các project thực hành của môn học.
 
-Nhánh `codex/han-online-handoff` bàn giao phần của Hân: đăng nhập, ghi nhớ đăng nhập, điều hướng ba tab, danh sách tin online và dữ liệu SQLite dùng chung. Nhánh này dựa trên bản `master` đã có model, giao diện và adapter bookmark của Toàn.
+Nhánh `han/login-navigation-online` bàn giao phần của Hân: đăng nhập, ghi nhớ đăng nhập, điều hướng ba tab, danh sách tin online và dữ liệu SQLite dùng chung. Nhánh này dựa trên bản `master` đã có model, giao diện và adapter bookmark của Toàn.
 
 ## Chạy project
 
