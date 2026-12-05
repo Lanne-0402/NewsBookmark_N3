@@ -18,14 +18,11 @@
     <string name="online_category_label">CHUYÊN MỤC</string>
     <string name="refresh">Làm mới</string>
     <string name="news_source">Nguồn tin: VnExpress</string>
-    <plurals name="news_count">
-        <item quantity="other">%1$d bài viết · VnExpress</item>
-    </plurals>
+    <string name="news_count">%1$d bài viết · VnExpress</string>
     <string name="news_loading">Đang cập nhật bản tin…</string>
     <string name="news_empty">Chuyên mục này chưa có bài viết. Bạn có thể thử lại hoặc chọn chuyên mục khác.</string>
-    <string name="news_network_error">Chưa tải được bản tin. Kiểm tra kết nối mạng rồi thử lại.</string>
+    <string name="news_network_error">Chưa tải được bản tin. Kiểm tra kết nối hoặc thử lại sau.</string>
     <string name="news_data_error">Nguồn tin chưa trả về dữ liệu hợp lệ. Vui lòng thử lại sau.</string>
-    <string name="news_rate_limit">Nguồn tin đang giới hạn lượt truy cập. Vui lòng chờ một lát rồi thử lại.</string>
     <string name="retry">Thử lại</string>
     <string name="thumbnail_description">Ảnh minh họa bài viết</string>
     <string name="bookmark_heading">Giữ lại điều đáng đọc</string>
