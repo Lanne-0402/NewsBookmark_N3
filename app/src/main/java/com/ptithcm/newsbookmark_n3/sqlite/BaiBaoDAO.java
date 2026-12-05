@@ -20,29 +20,33 @@ public class BaiBaoDAO {
 
     public long insert(BaiBao baiBao){
         ContentValues values = new ContentValues();
-        values.put("tieu_de", baiBao.getTieuDe());
-        values.put("ngay_dang", baiBao.getNgayDang());
-        values.put("link_bai_viet", baiBao.getLinkBaiViet());
-        values.put("link_anh", baiBao.getLinkAnh());
-        values.put("ghi_chu_ca_nhan", baiBao.getGhiChuCaNhan());
-        values.put("danh_muc_id", baiBao.getDanhMucId());
-        return db.insert("tin_da_luu", null, values);
+        values.put(DbHelper.COL_TIEU_DE, baiBao.getTieuDe());
+        values.put(DbHelper.COL_NGAY_DANG, baiBao.getNgayDang());
+        values.put(DbHelper.COL_LINK_BAI_VIET, baiBao.getLinkBaiViet());
+        values.put(DbHelper.COL_LINK_ANH, baiBao.getLinkAnh());
+        values.put(DbHelper.COL_GHI_CHU, baiBao.getGhiChuCaNhan());
+        values.put(DbHelper.COL_DANH_MUC_ID, baiBao.getDanhMucId());
+        values.put(DbHelper.COL_MO_TA, baiBao.getMoTa());
+        if(baiBao.getNgayLuu() != null && !baiBao.getNgayLuu().trim().isEmpty()){
+            values.put(DbHelper.COL_NGAY_LUU, baiBao.getNgayLuu().trim());
+        }
+        return db.insert(DbHelper.TABLE_TIN_DA_LUU, null, values);
     }
 
     public int updateGhiChu(int id, String ghiChuMoi, int danhMucIdMoi){
         ContentValues values = new ContentValues();
-        values.put("ghi_chu_ca_nhan", ghiChuMoi);
-        values.put("danh_muc_id", danhMucIdMoi);
-        return db.update("tin_da_luu", values, "id = ? ", new String[]{String.valueOf(id)});
+        values.put(DbHelper.COL_GHI_CHU, ghiChuMoi);
+        values.put(DbHelper.COL_DANH_MUC_ID, danhMucIdMoi);
+        return db.update(DbHelper.TABLE_TIN_DA_LUU, values, DbHelper.COL_ID + " = ?", new String[]{String.valueOf(id)});
     }
 
     public int delete(int id){
-        return db.delete("tin_da_luu", "id = ?", new String[]{String.valueOf(id)});
+        return db.delete(DbHelper.TABLE_TIN_DA_LUU, DbHelper.COL_ID + " = ?", new String[]{String.valueOf(id)});
     }
 
     public boolean checkTonTai(String linkBaiViet){
         if(linkBaiViet == null) return false;
-        Cursor cursor = db.rawQuery("SELECT id FROM tin_da_luu WHERE link_bai_viet = ?", new String[]{linkBaiViet});
+        Cursor cursor = db.rawQuery("SELECT " + DbHelper.COL_ID + " FROM " + DbHelper.TABLE_TIN_DA_LUU + " WHERE " + DbHelper.COL_LINK_BAI_VIET + " = ?", new String[]{linkBaiViet});
         boolean tonTai = cursor.moveToFirst();
         cursor.close();
         return tonTai;
@@ -51,13 +55,15 @@ public class BaiBaoDAO {
     private List<BaiBao> get(String sql, String... selectionArgs) {
         List<BaiBao> list = new ArrayList<>();
         Cursor cursor = db.rawQuery(sql, selectionArgs);
-        int idIndex = cursor.getColumnIndex("id");
-        int tieuDeIndex = cursor.getColumnIndex("tieu_de");
-        int ngayDangIndex = cursor.getColumnIndex("ngay_dang");
-        int linkAnhIndex = cursor.getColumnIndex("link_anh");
-        int linkBaiVietIndex = cursor.getColumnIndex("link_bai_viet");
-        int ghiChuCaNhanIndex = cursor.getColumnIndex("ghi_chu_ca_nhan");
-        int danhMucIdIndex = cursor.getColumnIndex("danh_muc_id");
+        int idIndex = cursor.getColumnIndex(DbHelper.COL_ID);
+        int tieuDeIndex = cursor.getColumnIndex(DbHelper.COL_TIEU_DE);
+        int ngayDangIndex = cursor.getColumnIndex(DbHelper.COL_NGAY_DANG);
+        int linkAnhIndex = cursor.getColumnIndex(DbHelper.COL_LINK_ANH);
+        int linkBaiVietIndex = cursor.getColumnIndex(DbHelper.COL_LINK_BAI_VIET);
+        int ghiChuCaNhanIndex = cursor.getColumnIndex(DbHelper.COL_GHI_CHU);
+        int danhMucIdIndex = cursor.getColumnIndex(DbHelper.COL_DANH_MUC_ID);
+        int moTaIndex = cursor.getColumnIndex(DbHelper.COL_MO_TA);
+        int ngayLuuIndex = cursor.getColumnIndex(DbHelper.COL_NGAY_LUU);
 
         while (cursor.moveToNext()){
             BaiBao baiBao = new BaiBao();
@@ -68,6 +74,8 @@ public class BaiBaoDAO {
             baiBao.setLinkAnh(cursor.getString(linkAnhIndex));
             baiBao.setGhiChuCaNhan(cursor.getString(ghiChuCaNhanIndex));
             baiBao.setDanhMucId(cursor.getInt(danhMucIdIndex));
+            baiBao.setMoTa(cursor.getString(moTaIndex));
+            baiBao.setNgayLuu(cursor.getString(ngayLuuIndex));
             list.add(baiBao);
         }
         cursor.close();
@@ -75,18 +83,27 @@ public class BaiBaoDAO {
     }
 
     public List<BaiBao> getAll() {
-        String sql = "SELECT * FROM tin_da_luu ORDER BY id DESC";
+        String sql = "SELECT * FROM " + DbHelper.TABLE_TIN_DA_LUU + " ORDER BY " + DbHelper.COL_ID + " DESC";
         return get(sql);
     }
 
     public List<BaiBao> getByDanhMuc(int danhMucId) {
-        String sql = "SELECT * FROM tin_da_luu WHERE danh_muc_id = ? ORDER BY id DESC";
+        String sql = "SELECT * FROM " + DbHelper.TABLE_TIN_DA_LUU + " WHERE " + DbHelper.COL_DANH_MUC_ID + " = ? ORDER BY " + DbHelper.COL_ID + " DESC";
         return get(sql, String.valueOf(danhMucId));
     }
 
     public List<BaiBao> searchByKeyword(String keyword) {
         String key = "%" + (keyword == null ? "" : keyword.trim()) + "%";
-        String sql = "SELECT * FROM tin_da_luu WHERE tieu_de LIKE ? OR ghi_chu_ca_nhan LIKE ? ORDER BY id DESC";
+        String sql = "SELECT * FROM " + DbHelper.TABLE_TIN_DA_LUU + " WHERE " + DbHelper.COL_TIEU_DE + " LIKE ? OR " + DbHelper.COL_GHI_CHU + " LIKE ? ORDER BY " + DbHelper.COL_ID + " DESC";
         return get(sql, key, key);
+    }
+
+    public List<BaiBao> searchByDanhMucAndKeyword(int danhMucId, String keyword) {
+        String key = "%" + (keyword == null ? "" : keyword.trim()) + "%";
+        String sql = "SELECT * FROM " + DbHelper.TABLE_TIN_DA_LUU
+                + " WHERE " + DbHelper.COL_DANH_MUC_ID + " = ?"
+                + " AND (" + DbHelper.COL_TIEU_DE + " LIKE ? OR " + DbHelper.COL_GHI_CHU + " LIKE ?)"
+                + " ORDER BY " + DbHelper.COL_ID + " DESC";
+        return get(sql, String.valueOf(danhMucId), key, key);
     }
 }

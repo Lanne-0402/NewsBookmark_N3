@@ -16,6 +16,7 @@ import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
 
 import com.ptithcm.newsbookmark_n3.R;
 import com.ptithcm.newsbookmark_n3.adapter.BookmarkAdapter;
@@ -23,25 +24,27 @@ import com.ptithcm.newsbookmark_n3.model.BaiBao;
 import com.ptithcm.newsbookmark_n3.model.DanhMuc;
 import com.ptithcm.newsbookmark_n3.sqlite.BaiBaoDAO;
 import com.ptithcm.newsbookmark_n3.sqlite.DanhMucDAO;
+import com.ptithcm.newsbookmark_n3.activity.DetailArticleActivity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class BookmarkFragment extends Fragment {
-    Spinner spLocDanhMuc;
-    EditText edtTimKiem;
-    Button btnTimKiem;
-    ListView lvBookMark;
-    TextView tvTrongBookMark;
 
-    BaiBaoDAO baiBaoDAO;
-    DanhMucDAO danhMucDAO;
-    List<BaiBao> baiBaoList = new ArrayList<>();
-    List<DanhMuc> danhMucList = new ArrayList<>();
-    Map<Integer, String> mapDanhMuc = new HashMap<>();
-    BookmarkAdapter adapter;
+public class BookmarkFragment extends Fragment {
+    private Spinner spLocDanhMuc;
+    private EditText edtTimKiem;
+    private Button btnTimKiem;
+    private ListView lvBookMark;
+    private TextView tvTrongBookMark;
+
+    private BaiBaoDAO baiBaoDAO;
+    private DanhMucDAO danhMucDAO;
+    private List<BaiBao> baiBaoList = new ArrayList<>();
+    private List<DanhMuc> danhMucList = new ArrayList<>();
+    private Map<Integer, String> mapDanhMuc = new HashMap<>();
+    private BookmarkAdapter adapter;
 
     public BookmarkFragment() {
         // Required empty public constructor
@@ -87,7 +90,9 @@ public class BookmarkFragment extends Fragment {
 
         lvBookMark.setOnItemClickListener((parent, v, position, id) -> {
             BaiBao baiBao = baiBaoList.get(position);
-            Toast.makeText(requireContext(), "Mở " + baiBao.getTieuDe(), Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(requireContext(), DetailArticleActivity.class);
+            intent.putExtra(BaiBao.EXTRA_BAI_BAO, baiBao);
+            startActivity(intent);
         });
 
         lvBookMark.setOnItemLongClickListener((parent, v, position, id) -> {
@@ -183,17 +188,10 @@ public class BookmarkFragment extends Fragment {
         if(selected == null) return;
         String keyword = edtTimKiem.getText().toString().trim();
         List<BaiBao> ketQua;
-        if(!keyword.isEmpty()) {
+        if(!keyword.isEmpty() && selected.getId() != -1){
+            ketQua = baiBaoDAO.searchByDanhMucAndKeyword(selected.getId(), keyword);
+        } else if (!keyword.isEmpty()) {
             ketQua = baiBaoDAO.searchByKeyword(keyword);
-            if (selected.getId() != -1) {
-                List<BaiBao> filtered = new ArrayList<>();
-                for(BaiBao b : ketQua){
-                    if(b.getDanhMucId() == selected.getId()){
-                        filtered.add(b);
-                    }
-                }
-                ketQua = filtered;
-            }
         } else if (selected.getId() == -1){
             ketQua = baiBaoDAO.getAll();
         } else {

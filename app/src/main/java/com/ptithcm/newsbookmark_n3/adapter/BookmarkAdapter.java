@@ -11,15 +11,16 @@ import android.widget.TextView;
 
 import com.ptithcm.newsbookmark_n3.R;
 import com.ptithcm.newsbookmark_n3.model.BaiBao;
+import com.squareup.picasso.Picasso;
 
 import java.util.List;
 import java.util.Map;
 
 public class BookmarkAdapter extends BaseAdapter {
-    Context context;
-    List<BaiBao> baiBaoList;
-    Map<Integer, String> mapDanhMuc;
-    OnBookmarkActionListener listener;
+    private Context context;
+    private List<BaiBao> baiBaoList;
+    private Map<Integer, String> mapDanhMuc;
+    private OnBookmarkActionListener listener;
 
     public BookmarkAdapter(Context context, List<BaiBao> baiBaoList, Map<Integer, String> mapDanhMuc, OnBookmarkActionListener listener) {
         this.context = context;
@@ -62,7 +63,8 @@ public class BookmarkAdapter extends BaseAdapter {
         Button btnXoa = view.findViewById(R.id.btnXoa);
         BaiBao baiBao = baiBaoList.get(position);
         tvTieuDe.setText(baiBao.getTieuDe());
-        tvNgay.setText(baiBao.getNgayDang());
+        String ngayHienThi = (baiBao.getNgayLuu() != null && !baiBao.getNgayLuu().trim().isEmpty()) ? baiBao.getNgayLuu() : baiBao.getNgayDang();
+        tvNgay.setText(ngayHienThi);
         String tenDanhMuc = (mapDanhMuc != null) ? mapDanhMuc.get(baiBao.getDanhMucId()) : null;
         tvDanhMuc.setText(tenDanhMuc != null ? tenDanhMuc : "Chưa phân loại");
         if(baiBao.getGhiChuCaNhan() != null && !baiBao.getGhiChuCaNhan().trim().isEmpty()){
@@ -71,7 +73,16 @@ public class BookmarkAdapter extends BaseAdapter {
         } else {
           tvGhiChu.setVisibility(View.GONE);
         }
-        imgThumb.setImageResource(R.drawable.ic_launcher_background); //TODO:   Picasso
+        Picasso.get().cancelRequest(imgThumb);
+        imgThumb.setImageResource(R.drawable.ic_news_placeholder);
+        if(baiBao.getLinkAnh() != null && !baiBao.getLinkAnh().trim().isEmpty()){
+            Picasso.get().load(baiBao.getLinkAnh())
+                    .fit()
+                    .centerCrop()
+                    .placeholder(R.drawable.ic_news_placeholder)
+                    .error(R.drawable.ic_news_placeholder)
+                    .into(imgThumb);
+        }
         btnSuaGhiChu.setOnClickListener(v -> {
             if(listener != null) listener.onSuaGhiChu(baiBao);
         });
