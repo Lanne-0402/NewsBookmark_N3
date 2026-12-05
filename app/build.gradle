@@ -32,6 +32,10 @@ android {
 }
 
 dependencies {
+    implementation libs.volley
+    implementation libs.picasso
+    implementation libs.viewpager
+    implementation libs.fragment
     implementation libs.activity.ktx
     implementation libs.appcompat
     implementation libs.constraintlayout
@@ -39,4 +43,7 @@ dependencies {
     testImplementation libs.junit
     androidTestImplementation libs.espresso.core
     androidTestImplementation libs.ext.junit
+    debugImplementation libs.fragment.testing.manifest
+    androidTestImplementation libs.fragment.testing
+    androidTestImplementation libs.espresso.intents
 }

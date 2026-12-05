@@ -3,17 +3,35 @@ package com.ptithcm.newsbookmark_n3.model;
 import java.io.Serializable;
 
 public class BaiBao implements Serializable {
+    private static final long serialVersionUID = 1L;
+    public static final String EXTRA_BAI_BAO = "bai_bao";
+
     private int id;
-    private String tieuDe, ngayDang, linkAnh, linkBaiViet, ghiChu;
+    private String tieuDe = "";
+    private String moTa = "";
+    private String ngayDang = "";
+    private String linkAnh = "";
+    private String linkBaiViet = "";
+    private String ngayLuu = "";
+    private String ghiChu = "";
     private int danhMucId;
 
-    public BaiBao(){}
+    public BaiBao() {
+    }
 
-    public BaiBao(String tieuDe, String ngayDang, String linkAnh, String linkBaiViet, String ghiChu, int danhMucId) {
+    public BaiBao(String tieuDe, String moTa, String ngayDang,
+                  String linkAnh, String linkBaiViet) {
         this.tieuDe = tieuDe;
+        this.moTa = moTa;
         this.ngayDang = ngayDang;
         this.linkAnh = linkAnh;
         this.linkBaiViet = linkBaiViet;
+    }
+
+    // Giữ constructor đang được phần bookmark của nhóm sử dụng.
+    public BaiBao(String tieuDe, String ngayDang, String linkAnh,
+                  String linkBaiViet, String ghiChu, int danhMucId) {
+        this(tieuDe, "", ngayDang, linkAnh, linkBaiViet);
         this.ghiChu = ghiChu;
         this.danhMucId = danhMucId;
     }
@@ -32,6 +50,14 @@ public class BaiBao implements Serializable {
 
     public void setTieuDe(String tieuDe) {
         this.tieuDe = tieuDe;
+    }
+
+    public String getMoTa() {
+        return moTa;
+    }
+
+    public void setMoTa(String moTa) {
+        this.moTa = moTa;
     }
 
     public String getNgayDang() {
@@ -58,12 +84,29 @@ public class BaiBao implements Serializable {
         this.linkBaiViet = linkBaiViet;
     }
 
+    public String getNgayLuu() {
+        return ngayLuu;
+    }
+
+    public void setNgayLuu(String ngayLuu) {
+        this.ngayLuu = ngayLuu;
+    }
+
+    public String getGhiChu() {
+        return ghiChu;
+    }
+
+    public void setGhiChu(String ghiChu) {
+        this.ghiChu = ghiChu;
+    }
+
+    // Nhánh toan/bookmark dùng tên này; cả hai cặp hàm cùng đọc/ghi một trường.
     public String getGhiChuCaNhan() {
         return ghiChu;
     }
 
-    public void setGhiChuCaNhan(String ghiChu) {
-        this.ghiChu = ghiChu;
+    public void setGhiChuCaNhan(String ghiChuCaNhan) {
+        this.ghiChu = ghiChuCaNhan;
     }
 
     public int getDanhMucId() {
