@@ -1,3 +1,50 @@
 <resources>
-    <string name="app_name">NewsBookmark_N3</string>
+    <string name="app_name">NewsBookmark</string>
+    <string name="brand_label">NEWS / BOOKMARK</string>
+    <string name="login_heading">Một nơi cho\nnhững điều đáng đọc.</string>
+    <string name="login_subtitle">Theo dõi tin mới, giữ lại những bài viết bạn quan tâm.</string>
+    <string name="login_title">Chào mừng trở lại</string>
+    <string name="username">Tài khoản</string>
+    <string name="password">Mật khẩu</string>
+    <string name="remember_login">Ghi nhớ đăng nhập</string>
+    <string name="login">Đăng nhập</string>
+    <string name="demo_account">Tài khoản mẫu: admin · Mật khẩu: 123456</string>
+    <string name="username_required">Vui lòng nhập tài khoản</string>
+    <string name="password_required">Vui lòng nhập mật khẩu</string>
+    <string name="login_invalid">Tài khoản hoặc mật khẩu chưa đúng</string>
+    <string name="home_title">Tin mới</string>
+    <string name="bookmark_title">Tin đã lưu</string>
+    <string name="category_title">Tủ danh mục</string>
+    <string name="online_category_label">CHUYÊN MỤC</string>
+    <string name="refresh">Làm mới</string>
+    <string name="news_source">Nguồn tin: VnExpress</string>
+    <plurals name="news_count">
+        <item quantity="other">%1$d bài viết · VnExpress</item>
+    </plurals>
+    <string name="news_loading">Đang cập nhật bản tin…</string>
+    <string name="news_empty">Chuyên mục này chưa có bài viết. Bạn có thể thử lại hoặc chọn chuyên mục khác.</string>
+    <string name="news_network_error">Chưa tải được bản tin. Kiểm tra kết nối mạng rồi thử lại.</string>
+    <string name="news_data_error">Nguồn tin chưa trả về dữ liệu hợp lệ. Vui lòng thử lại sau.</string>
+    <string name="news_rate_limit">Nguồn tin đang giới hạn lượt truy cập. Vui lòng chờ một lát rồi thử lại.</string>
+    <string name="retry">Thử lại</string>
+    <string name="thumbnail_description">Ảnh minh họa bài viết</string>
+    <string name="bookmark_heading">Giữ lại điều đáng đọc</string>
+    <string name="bookmark_description">Các bài viết đã lưu và ghi chú cá nhân sẽ được quản lý tại đây.</string>
+    <string name="category_heading">Góc đọc của bạn</string>
+    <string name="category_description">Sắp xếp các bài viết vào những danh mục cá nhân để tìm lại dễ dàng.</string>
+    <string name="account_label">TÀI KHOẢN</string>
+    <string name="demo_user">admin</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="logout_confirm">Bạn muốn đăng xuất khỏi NewsBookmark?</string>
+    <string name="cancel">Hủy</string>
+    <string name="back">Quay lại</string>
+    <string name="article_invalid">Bài viết không có đường dẫn hợp lệ</string>
+    <string name="article_error">Không tải được bài viết. Trang báo cần kết nối mạng để hiển thị nội dung.</string>
+    <string-array name="online_categories">
+        <item>Tin mới nhất</item>
+        <item>Công nghệ / Số hóa</item>
+        <item>Kinh doanh</item>
+        <item>Thể thao</item>
+        <item>Giáo dục</item>
+    </string-array>
 </resources>
