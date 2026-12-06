@@ -1,70 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:paddingHorizontal="10dp"
+    tools:context=".activity.DetailArticleActivity">
+
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp">
+        android:paddingHorizontal="8dp"
+        android:orientation="horizontal">
+
         <Button
             android:id="@+id/btnBack"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/back"
-            android:textAllCaps="false" />
-        <TextView
-            android:id="@+id/txtArticleTitle"
+            android:layout_height="40dp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_button"
+            android:text="Quay lại"
+            android:backgroundTint="@color/color_primary"/>
+
+        <View
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="12dp"
-            android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="@color/color_text"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnZoomOut"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:padding="0dp"
+            android:background="@drawable/bg_button"
+            android:text="A-"
+            android:backgroundTint="@color/color_primary"/>
+
+        <Button
+            android:id="@+id/btnZoomIn"
+            android:layout_width="48dp"
+            android:layout_height="40dp"
+            android:padding="0dp"
+            android:background="@drawable/bg_button"
+            android:text="A+"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="@color/color_primary" />
     </LinearLayout>
+
     <ProgressBar
-        android:id="@+id/progressArticle"
+        android:id="@+id/progressBarWeb"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
-        android:indeterminate="true" />
-    <FrameLayout
+        android:max="100"
+        android:layout_height="4dp" />
+
+    <WebView
+        android:id="@+id/webViewDetail"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
-        <WebView
-            android:id="@+id/webArticle"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
-        <LinearLayout
-            android:id="@+id/articleError"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="32dp"
-            android:visibility="gone">
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/article_error"
-                android:textColor="@color/color_muted"
-                android:textSize="16sp" />
-            <Button
-                android:id="@+id/btnRetryArticle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/retry"
-                android:textAllCaps="false" />
-        </LinearLayout>
-    </FrameLayout>
+        android:layout_weight="1"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFFFFF"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnLuuBai"
+            android:layout_width="0dp"
+            android:layout_height="45dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_button"
+            android:text="Lưu bài"
+            android:backgroundTint="#09940B"/>
+
+        <Button
+            android:id="@+id/btnChiaSe"
+            android:layout_width="0dp"
+            android:layout_margin="4dp"
+            android:layout_height="45dp"
+            android:background="@drawable/bg_button"
+            android:layout_weight="1"
+            android:backgroundTint="@color/color_primary"
+            android:text="Chia sẻ" />
+
+        <Button
+            android:id="@+id/btnMoChrome"
+            android:layout_width="0dp"
+            android:layout_height="45dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/bg_button"
+            android:backgroundTint="@color/color_primary"
+            android:text="Trình duyệt" />
+    </LinearLayout>
 </LinearLayout>

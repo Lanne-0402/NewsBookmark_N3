@@ -37,6 +37,7 @@
             android:minHeight="48dp"
             android:layout_marginStart="8dp"
             android:text="@string/refresh"
+            android:background="@drawable/bg_button"
             android:textAllCaps="false" />
     </LinearLayout>
     <TextView

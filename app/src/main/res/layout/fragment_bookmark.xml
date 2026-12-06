@@ -33,6 +33,7 @@
         <Button
             android:id="@+id/btnTimKiem"
             android:layout_width="wrap_content"
+            android:background="@drawable/bg_button"
             android:layout_height="wrap_content"
             android:text="Tìm"
             />

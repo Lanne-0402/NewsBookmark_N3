@@ -15,11 +15,11 @@ import com.squareup.picasso.Picasso;
 import java.util.List;
 
 public class NewsOnlineAdapter extends BaseAdapter {
-    private final LayoutInflater inflater;
+    private final Context context;
     private final List<BaiBao> newsList;
 
     public NewsOnlineAdapter(Context context, List<BaiBao> newsList) {
-        this.inflater = LayoutInflater.from(context);
+        this.context = context;
         this.newsList = newsList;
     }
 
@@ -32,39 +32,34 @@ public class NewsOnlineAdapter extends BaseAdapter {
     @Override
     public long getItemId(int position) { return position; }
 
-    private static class ViewHolder {
-        ImageView imgThumbnail;
-        TextView txtTitle, txtDescription, txtPublished;
-    }
-
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
-        ViewHolder holder;
         if (convertView == null) {
-            convertView = inflater.inflate(R.layout.item_news_online, parent, false);
-            holder = new ViewHolder();
-            holder.imgThumbnail = convertView.findViewById(R.id.imgThumbnail);
-            holder.txtTitle = convertView.findViewById(R.id.txtTitle);
-            holder.txtDescription = convertView.findViewById(R.id.txtDescription);
-            holder.txtPublished = convertView.findViewById(R.id.txtPublished);
-            convertView.setTag(holder);
-        } else {
-            holder = (ViewHolder) convertView.getTag();
+            convertView = LayoutInflater.from(context).inflate(R.layout.item_news_online, parent, false);
         }
+            ImageView imgThumbnail = convertView.findViewById(R.id.imgThumbnail);
+            TextView txtTitle = convertView.findViewById(R.id.txtTitle);
+            TextView txtDescription = convertView.findViewById(R.id.txtDescription);
+            TextView txtPublished = convertView.findViewById(R.id.txtPublished);
 
-        BaiBao baiBao = getItem(position);
-        holder.txtTitle.setText(baiBao.getTieuDe());
-        holder.txtDescription.setText(baiBao.getMoTa());
-        holder.txtDescription.setVisibility(baiBao.getMoTa() == null
-                || baiBao.getMoTa().isEmpty() ? View.GONE : View.VISIBLE);
-        holder.txtPublished.setText(baiBao.getNgayDang());
-        Picasso.get().cancelRequest(holder.imgThumbnail);
-        holder.imgThumbnail.setImageResource(R.drawable.ic_news_placeholder);
-        if (baiBao.getLinkAnh() != null && !baiBao.getLinkAnh().isEmpty()) {
-            Picasso.get().load(baiBao.getLinkAnh()).fit().centerCrop()
-                    .placeholder(R.drawable.ic_news_placeholder)
-                    .error(R.drawable.ic_news_placeholder).into(holder.imgThumbnail);
-        }
+            BaiBao baiBao = getItem(position);
+            txtTitle.setText(baiBao.getTieuDe());
+            txtPublished.setText(baiBao.getNgayDang());
+
+            if (baiBao.getMoTa() == null || baiBao.getMoTa().isEmpty()) {
+                txtDescription.setVisibility(View.GONE);
+            } else {
+                txtDescription.setVisibility(View.VISIBLE);
+                txtDescription.setText(baiBao.getMoTa());
+            }
+
+            Picasso.get().cancelRequest(imgThumbnail);
+            imgThumbnail.setImageResource(R.drawable.ic_news_placeholder);
+            if (baiBao.getLinkAnh() != null && !baiBao.getLinkAnh().isEmpty()) {
+                Picasso.get().load(baiBao.getLinkAnh()).fit().centerCrop()
+                        .placeholder(R.drawable.ic_news_placeholder)
+                        .error(R.drawable.ic_news_placeholder).into(imgThumbnail);
+            }
         return convertView;
     }
 }

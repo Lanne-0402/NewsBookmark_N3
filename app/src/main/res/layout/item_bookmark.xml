@@ -88,12 +88,18 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Sửa ghi chú"
+            android:background="@drawable/bg_button"
             android:layout_marginEnd="6dp"/>
+
+        <Space
+            android:layout_width="20dp"
+            android:layout_height="wrap_content" />
 
         <Button
             android:id="@+id/btnXoa"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_button"
             android:layout_weight="1"
             android:text="Xoá" />
     </LinearLayout>

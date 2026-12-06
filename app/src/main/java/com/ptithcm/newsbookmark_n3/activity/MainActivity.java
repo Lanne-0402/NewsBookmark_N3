@@ -13,7 +13,6 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.ptithcm.newsbookmark_n3.R;
 import com.ptithcm.newsbookmark_n3.adapter.ViewPagerAdapter;
-import com.ptithcm.newsbookmark_n3.sqlite.DbHelper;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 @SuppressWarnings("deprecation")
@@ -35,29 +34,27 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Khởi tạo hai bảng chung ngay lần đầu vào ứng dụng.
-        try (DbHelper dbHelper = new DbHelper(this)) {
-            dbHelper.getWritableDatabase();
-        }
-
         viewPager = findViewById(R.id.viewPager);
-        // Khôi phục adapter trước khi FragmentManager dựng lại view của các trang.
-        // Tránh việc ViewPager dựng một bộ mới rồi mới nhận trạng thái view cũ.
-        viewPager.setSaveEnabled(false);
         bottomNavigation = findViewById(R.id.bottomNavigation);
         txtPageTitle = findViewById(R.id.txtPageTitle);
 
-        pagerAdapter = new ViewPagerAdapter(getSupportFragmentManager(),
-                FragmentStatePagerAdapter.BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
-        if (savedInstanceState != null) {
-            pagerAdapter.restoreState(savedInstanceState.getParcelable("pager_adapter"), getClassLoader());
-        }
+        pagerAdapter = new ViewPagerAdapter(getSupportFragmentManager(), FragmentStatePagerAdapter.BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT);
         viewPager.setAdapter(pagerAdapter);
         viewPager.setOffscreenPageLimit(2);
+
         viewPager.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() {
             @Override
             public void onPageSelected(int position) {
-                updateSelectedPage(position);
+                if (position == 0) {
+                    bottomNavigation.getMenu().findItem(R.id.navHome).setChecked(true);
+                    txtPageTitle.setText(R.string.home_title);
+                } else if (position == 1) {
+                    bottomNavigation.getMenu().findItem(R.id.navBookmark).setChecked(true);
+                    txtPageTitle.setText(R.string.bookmark_title);
+                } else if (position == 2) {
+                    bottomNavigation.getMenu().findItem(R.id.navCategory).setChecked(true);
+                    txtPageTitle.setText(R.string.category_title);
+                }
             }
         });
 
@@ -72,28 +69,5 @@ public class MainActivity extends AppCompatActivity {
             }
             return true;
         });
-        int page = savedInstanceState == null ? 0 : savedInstanceState.getInt("selected_page", 0);
-        viewPager.setCurrentItem(page, false);
-        updateSelectedPage(page);
-    }
-
-    private void updateSelectedPage(int position) {
-        int[] menuIds = {R.id.navHome, R.id.navBookmark, R.id.navCategory};
-        int[] titleIds = {R.string.home_title, R.string.bookmark_title, R.string.category_title};
-        bottomNavigation.getMenu().findItem(menuIds[position]).setChecked(true);
-        txtPageTitle.setText(titleIds[position]);
-    }
-
-    @Override
-    protected void onRestoreInstanceState(Bundle savedInstanceState) {
-        super.onRestoreInstanceState(savedInstanceState);
-        updateSelectedPage(viewPager.getCurrentItem());
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        outState.putParcelable("pager_adapter", pagerAdapter.saveState());
-        outState.putInt("selected_page", viewPager.getCurrentItem());
-        super.onSaveInstanceState(outState);
     }
 }
