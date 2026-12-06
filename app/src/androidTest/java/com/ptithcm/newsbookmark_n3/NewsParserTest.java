@@ -21,15 +21,13 @@ import java.util.List;
 @RunWith(AndroidJUnit4.class)
 public class NewsParserTest {
     @Test
-    public void parsesHtmlSummaryAndImageInsideVnExpressDescription() throws Exception {
+    public void parsesHtmlSummaryAndThumbnail() throws Exception {
         JSONObject item = new JSONObject()
                 .put("title", "Tin &amp; công nghệ")
                 .put("link", "https://vnexpress.net/tin-moi-123.html")
                 .put("pubDate", "2026-12-03 10:30:00")
-                .put("thumbnail", "")
-                .put("description", "<a href='https://vnexpress.net'>"
-                        + "<img src='//i1-vnexpress.vnecdn.net/photo.jpg'></a>"
-                        + "<p>Tóm tắt <b>bài viết</b> &amp; thông tin.</p>");
+                .put("thumbnail", "//i1-vnexpress.vnecdn.net/photo.jpg")
+                .put("description", "<p>Tóm tắt <b>bài viết</b> &amp; thông tin.</p>");
         List<BaiBao> articles = NewsParser.parse(response(new JSONArray().put(item)));
 
         assertEquals(1, articles.size());
@@ -65,12 +63,22 @@ public class NewsParserTest {
     }
 
     @Test
-    public void usesEnclosureWhenThumbnailIsMissing() throws Exception {
+    public void readsEnclosureLinkWhenThumbnailIsMissing() throws Exception {
         JSONObject item = new JSONObject().put("title", "Tin mới")
                 .put("link", "https://vnexpress.net/a.html")
                 .put("enclosure", new JSONObject().put("link", "https://example.com/image.jpg"));
         assertEquals("https://example.com/image.jpg",
                 NewsParser.parse(response(new JSONArray().put(item))).get(0).getLinkAnh());
+    }
+
+    @Test
+    public void leavesThumbnailEmptyWhenTheOnlyImageIsInTheDescription() throws Exception {
+        JSONObject item = new JSONObject().put("title", "Tin mới")
+                .put("link", "https://vnexpress.net/a.html")
+                .put("description", "<img src='https://example.com/image.jpg'>Tóm tắt.");
+        BaiBao article = NewsParser.parse(response(new JSONArray().put(item))).get(0);
+        assertEquals("", article.getLinkAnh());
+        assertEquals("Tóm tắt.", article.getMoTa());
         assertTrue(NewsParser.isWebUrl("https://vnexpress.net/a.html"));
         assertFalse(NewsParser.isWebUrl("https://vnexpress.net/a b.html"));
         assertFalse(NewsParser.isWebUrl("file:///sdcard/article.html"));

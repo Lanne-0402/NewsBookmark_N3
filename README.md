@@ -21,7 +21,7 @@ Gradle Wrapper đi kèm dùng phiên bản 9.5.0. Mỗi máy tự cấu hình đ
 | Đăng nhập, ghi nhớ và đăng xuất | Đã thực hiện |
 | ViewPager và BottomNavigationView | Ba tab, có khôi phục khi xoay màn hình |
 | Tin online | Năm chuyên mục, Volley lấy JSON, Picasso tải ảnh |
-| Trạng thái tải và lỗi | Có thử lại, xử lý JSON lỗi, mất mạng và HTTP 429 |
+| Trạng thái tải và lỗi | Báo danh sách rỗng, lỗi dữ liệu hoặc lỗi tải, có nút thử lại |
 | Mở bài đã chọn | Truyền model sang WebView cơ bản |
 | Model và DbHelper | Hai bảng, khóa ngoại, chống trùng link |
 | Bookmark | Giữ giao diện, model tương thích và adapter đã có trên `master`; phần DAO và xử lý đầy đủ tiếp tục ở nhánh của Toàn |
@@ -52,4 +52,4 @@ Lệnh thứ hai cần một thiết bị hoặc máy giả lập đang mở và
 - `app/build/reports/lint-results-debug.html`
 - APK debug: `app/build/outputs/apk/debug/app-debug.apk`
 
-Các kiểm thử tự động luồng online dùng phản hồi có kiểm soát, không gọi nguồn báo bên ngoài. Kiểm tra nguồn tin thật và nội dung WebView theo các bước trong tài liệu kiểm thử.
+Nhánh này giữ các test đăng nhập, điều hướng, đọc JSON và SQLite. Bộ test mô phỏng mạng cùng cấu hình chạy của bản cũ nằm ở nhánh local `codex/han-network-tests`. Dùng checklist trong tài liệu kiểm thử để kiểm tra Volley và WebView với nguồn tin thật.

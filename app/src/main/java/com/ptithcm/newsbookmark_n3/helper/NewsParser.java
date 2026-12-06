@@ -11,13 +11,8 @@ import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class NewsParser {
-    private static final Pattern IMAGE_SRC = Pattern.compile(
-            "<img\\b[^>]*\\bsrc\\s*=\\s*['\"]([^'\"]+)['\"]", Pattern.CASE_INSENSITIVE);
-
     private NewsParser() {
     }
 
@@ -40,18 +35,12 @@ public class NewsParser {
             String description = item.optString("description", "");
             String image = item.optString("thumbnail", "").trim();
             if (image.isEmpty()) {
+                // RSS2JSON có thể trả ảnh VnExpress trong enclosure.link.
                 JSONObject enclosure = item.optJSONObject("enclosure");
                 if (enclosure != null) {
                     image = enclosure.optString("link", "").trim();
                 }
             }
-            if (image.isEmpty()) {
-                Matcher matcher = IMAGE_SRC.matcher(description);
-                if (matcher.find()) {
-                    image = matcher.group(1);
-                }
-            }
-            image = Html.fromHtml(image, Html.FROM_HTML_MODE_LEGACY).toString().trim();
             if (image.startsWith("//")) {
                 image = "https:" + image;
             }
@@ -66,7 +55,7 @@ public class NewsParser {
 
     private static String plainText(String html) {
         return Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString()
-                .replace('\uFFFC', ' ').replaceAll("\\s+", " ").trim();
+                .replace('\uFFFC', ' ').trim();
     }
 
     public static boolean isWebUrl(String value) {

@@ -43,7 +43,4 @@ dependencies {
     testImplementation libs.junit
     androidTestImplementation libs.espresso.core
     androidTestImplementation libs.ext.junit
-    debugImplementation libs.fragment.testing.manifest
-    androidTestImplementation libs.fragment.testing
-    androidTestImplementation libs.espresso.intents
 }

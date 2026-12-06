@@ -17,9 +17,6 @@ volley = { group = "com.android.volley", name = "volley", version.ref = "volley"
 picasso = { group = "com.squareup.picasso", name = "picasso", version.ref = "picasso" }
 viewpager = { group = "androidx.viewpager", name = "viewpager", version.ref = "viewpager" }
 fragment = { group = "androidx.fragment", name = "fragment", version.ref = "fragment" }
-fragment-testing = { group = "androidx.fragment", name = "fragment-testing", version.ref = "fragment" }
-fragment-testing-manifest = { group = "androidx.fragment", name = "fragment-testing-manifest", version.ref = "fragment" }
-espresso-intents = { group = "androidx.test.espresso", name = "espresso-intents", version.ref = "espressoCore" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
 espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }

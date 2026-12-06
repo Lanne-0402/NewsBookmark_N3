@@ -1,7 +1,6 @@
 package com.ptithcm.newsbookmark_n3.fragment;
 
 import android.content.Intent;
-import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -19,7 +18,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.ParseError;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -41,7 +39,6 @@ public class HomeNewsFragment extends Fragment {
             "tin-moi-nhat.rss", "so-hoa.rss", "kinh-doanh.rss", "the-thao.rss", "giao-duc.rss"
     };
 
-    private Spinner spNewsCategory;
     private ListView lvNews;
     private ProgressBar progressNews;
     private TextView txtNewsStatus, txtNewsCount;
@@ -53,15 +50,14 @@ public class HomeNewsFragment extends Fragment {
     private JsonObjectRequest currentRequest;
     private int selectedCategory;
     private int requestVersion;
-    private int loadedCategory = -1;
-    private boolean loading;
+    private boolean needsLoad = true;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_home_news, container, false);
-        spNewsCategory = view.findViewById(R.id.spNewsCategory);
+        Spinner spNewsCategory = view.findViewById(R.id.spNewsCategory);
         lvNews = view.findViewById(R.id.lvNews);
         progressNews = view.findViewById(R.id.progressNews);
         txtNewsStatus = view.findViewById(R.id.txtNewsStatus);
@@ -69,7 +65,7 @@ public class HomeNewsFragment extends Fragment {
         statusPanel = view.findViewById(R.id.statusPanel);
         btnRetry = view.findViewById(R.id.btnRetry);
 
-        requestQueue = createRequestQueue(requireContext().getApplicationContext());
+        requestQueue = Volley.newRequestQueue(requireContext().getApplicationContext());
         newsAdapter = new NewsOnlineAdapter(requireContext(), newsList);
         lvNews.setAdapter(newsAdapter);
 
@@ -84,10 +80,9 @@ public class HomeNewsFragment extends Fragment {
         spNewsCategory.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View selectedView, int position, long id) {
-                boolean changed = selectedCategory != position;
-                selectedCategory = position;
-                if (changed || loadedCategory != position) {
-                    getData(position);
+                if (selectedCategory != position) {
+                    selectedCategory = position;
+                    getData();
                 }
             }
 
@@ -96,8 +91,8 @@ public class HomeNewsFragment extends Fragment {
             }
         });
 
-        btnRetry.setOnClickListener(v -> getData(selectedCategory));
-        view.findViewById(R.id.btnRefresh).setOnClickListener(v -> getData(selectedCategory));
+        btnRetry.setOnClickListener(v -> getData());
+        view.findViewById(R.id.btnRefresh).setOnClickListener(v -> getData());
         lvNews.setOnItemClickListener((parent, itemView, position, id) -> {
             BaiBao baiBao = newsList.get(position);
             Intent intent = new Intent(requireContext(), DetailArticleActivity.class);
@@ -107,18 +102,18 @@ public class HomeNewsFragment extends Fragment {
         return view;
     }
 
-    private void getData(int category) {
+    private void getData() {
         cancelCurrentRequest();
+        // Bỏ qua phản hồi cũ nếu người dùng đã chọn chuyên mục khác hoặc rời màn hình.
         final int version = ++requestVersion;
-        loading = true;
-        loadedCategory = category;
+        needsLoad = false;
         newsList.clear();
         newsAdapter.notifyDataSetChanged();
         txtNewsCount.setText(R.string.news_source);
         showStatus(R.string.news_loading, false);
         progressNews.setVisibility(View.VISIBLE);
 
-        String rssUrl = "https://vnexpress.net/rss/" + RSS_FILES[category];
+        String rssUrl = "https://vnexpress.net/rss/" + RSS_FILES[selectedCategory];
         String url = Uri.parse("https://api.rss2json.com/v1/api.json").buildUpon()
                 .appendQueryParameter("rss_url", rssUrl).build().toString();
         currentRequest = new JsonObjectRequest(Request.Method.GET, url, null,
@@ -126,14 +121,12 @@ public class HomeNewsFragment extends Fragment {
                     if (version != requestVersion || getView() == null) {
                         return;
                     }
-                    loading = false;
+                    currentRequest = null;
                     progressNews.setVisibility(View.GONE);
                     try {
-                        newsList.clear();
                         newsList.addAll(NewsParser.parse(response));
                         newsAdapter.notifyDataSetChanged();
-                        txtNewsCount.setText(getResources().getQuantityString(
-                                R.plurals.news_count, newsList.size(), newsList.size()));
+                        txtNewsCount.setText(getString(R.string.news_count, newsList.size()));
                         if (newsList.isEmpty()) {
                             showStatus(R.string.news_empty, true);
                         } else {
@@ -147,18 +140,12 @@ public class HomeNewsFragment extends Fragment {
                     if (version != requestVersion || getView() == null) {
                         return;
                     }
-                    loading = false;
+                    currentRequest = null;
                     progressNews.setVisibility(View.GONE);
-                    int message = R.string.news_network_error;
-                    if (error instanceof ParseError) {
-                        message = R.string.news_data_error;
-                    } else if (error.networkResponse != null && error.networkResponse.statusCode == 429) {
-                        message = R.string.news_rate_limit;
-                    }
-                    showStatus(message, true);
+                    showStatus(error instanceof ParseError
+                            ? R.string.news_data_error : R.string.news_network_error, true);
                 });
-        currentRequest.setRetryPolicy(new DefaultRetryPolicy(15000, 0, 1f));
-        // Lấy kết quả một lần để cache cũ không ghi đè danh sách đang hiển thị.
+        // Mỗi lần tải chỉ cập nhật danh sách từ một phản hồi.
         currentRequest.setShouldCache(false);
         requestQueue.add(currentRequest);
     }
@@ -170,11 +157,6 @@ public class HomeNewsFragment extends Fragment {
         btnRetry.setVisibility(retry ? View.VISIBLE : View.GONE);
     }
 
-    // Tách một điểm tạo queue để kiểm thử phản hồi mạng; ứng dụng vẫn dùng Volley như bài mẫu.
-    protected RequestQueue createRequestQueue(Context context) {
-        return Volley.newRequestQueue(context);
-    }
-
     private void cancelCurrentRequest() {
         if (currentRequest != null) {
             currentRequest.cancel();
@@ -184,11 +166,10 @@ public class HomeNewsFragment extends Fragment {
 
     @Override
     public void onStop() {
-        if (loading) {
+        if (currentRequest != null) {
             cancelCurrentRequest();
             requestVersion++;
-            loading = false;
-            loadedCategory = -1;
+            needsLoad = true;
         }
         super.onStop();
     }
@@ -196,8 +177,8 @@ public class HomeNewsFragment extends Fragment {
     @Override
     public void onStart() {
         super.onStart();
-        if (loadedCategory == -1 && !loading && getView() != null) {
-            getData(selectedCategory);
+        if (needsLoad) {
+            getData();
         }
     }
 
@@ -211,14 +192,12 @@ public class HomeNewsFragment extends Fragment {
     public void onDestroyView() {
         cancelCurrentRequest();
         requestVersion++;
-        loading = false;
-        loadedCategory = -1;
+        needsLoad = true;
         if (requestQueue != null) {
             requestQueue.stop();
             requestQueue = null;
         }
         lvNews.setAdapter(null);
-        spNewsCategory = null;
         lvNews = null;
         progressNews = null;
         txtNewsStatus = null;

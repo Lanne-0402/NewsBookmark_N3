@@ -96,9 +96,7 @@ public class DetailArticleActivity extends AppCompatActivity {
             }
         });
         findViewById(R.id.btnRetryArticle).setOnClickListener(view -> webView.loadUrl(baiBao.getLinkBaiViet()));
-        if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
-            webView.loadUrl(baiBao.getLinkBaiViet());
-        }
+        webView.loadUrl(baiBao.getLinkBaiViet());
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -110,14 +108,6 @@ public class DetailArticleActivity extends AppCompatActivity {
                 }
             }
         });
-    }
-
-    @Override
-    protected void onSaveInstanceState(Bundle outState) {
-        if (webView != null) {
-            webView.saveState(outState);
-        }
-        super.onSaveInstanceState(outState);
     }
 
     @Override
