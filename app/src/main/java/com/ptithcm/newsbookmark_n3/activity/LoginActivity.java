@@ -3,11 +3,10 @@ package com.ptithcm.newsbookmark_n3.activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -49,31 +48,13 @@ public class LoginActivity extends AppCompatActivity {
         edtUsername = findViewById(R.id.edtUsername);
         edtPassword = findViewById(R.id.edtPassword);
         cbRemember = findViewById(R.id.cbRemember);
-        clearErrorOnChange(edtUsername);
-        clearErrorOnChange(edtPassword);
-    }
-
-    private void clearErrorOnChange(EditText editText) {
-        editText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence text, int start, int before, int count) {
-                editText.setError(null);
-            }
-
-            @Override
-            public void afterTextChanged(Editable text) {
-            }
-        });
     }
 
     private boolean checkLogin() {
         SharedPreferences preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
         if (preferences.getBoolean(KEY_REMEMBER_LOGIN, false)) {
-            openMainActivity();
+            startActivity(new Intent(this, MainActivity.class));
+            finish();
             return true;
         }
         return false;
@@ -82,31 +63,18 @@ public class LoginActivity extends AppCompatActivity {
     private void login() {
         String username = edtUsername.getText().toString().trim();
         String password = edtPassword.getText().toString();
-        if (username.isEmpty()) {
-            edtUsername.setError(getString(R.string.username_required));
-            edtUsername.requestFocus();
-            return;
-        }
-        if (password.isEmpty()) {
-            edtPassword.setError(getString(R.string.password_required));
-            edtPassword.requestFocus();
+        if (username.isEmpty() || password.isEmpty()) {
+            Toast.makeText(this, "Vui lòng nhập đầy đủ tài khoản và mật khẩu!", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Tài khoản minh họa giống project LoginShareReference.
-        if (!"admin".equals(username) || !"123456".equals(password)) {
-            edtPassword.setError(getString(R.string.login_invalid));
-            edtPassword.requestFocus();
-            return;
+        if (username.equals("admin") && password.equals("123456")) {
+            SharedPreferences preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+            preferences.edit().putBoolean(KEY_REMEMBER_LOGIN, cbRemember.isChecked()).apply();
+            startActivity(new Intent(this, MainActivity.class));
+            finish();
+        } else {
+            Toast.makeText(this, "Tài khoản hoặc mật khẩu chưa đúng!", Toast.LENGTH_SHORT).show();
         }
-
-        getSharedPreferences(PREFS_NAME, MODE_PRIVATE).edit()
-                .putBoolean(KEY_REMEMBER_LOGIN, cbRemember.isChecked()).apply();
-        openMainActivity();
-    }
-
-    private void openMainActivity() {
-        startActivity(new Intent(this, MainActivity.class));
-        finish();
     }
 }

@@ -30,6 +30,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.io.File;
 
 
 public class BookmarkFragment extends Fragment {
@@ -110,6 +111,10 @@ public class BookmarkFragment extends Fragment {
                 .setMessage("Xoá bài \"" + baiBao.getTieuDe() + "\"?")
                 .setPositiveButton("Xoá", (dialog, which) -> {
                     baiBaoDAO.delete(baiBao.getId());
+                    File offlineFile = new File(requireContext().getFilesDir(), "article_" + baiBao.getId() + ".mht");
+                    if (offlineFile.exists()) {
+                        offlineFile.delete();
+                    }
                     loadBaiBao();
                     Toast.makeText(requireContext(), "Đã xoá " + baiBao.getTieuDe(), Toast.LENGTH_SHORT).show();
                 })

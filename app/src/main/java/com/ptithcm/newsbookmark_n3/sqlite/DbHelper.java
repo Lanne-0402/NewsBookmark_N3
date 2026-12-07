@@ -23,37 +23,37 @@ public class DbHelper extends SQLiteOpenHelper {
     public static final String NGAY_LUU_FORMAT = "yyyy-MM-dd HH:mm:ss";
 
     public DbHelper(Context context) {
-        super(context.getApplicationContext(), DB_NAME, null, DB_VERSION);
-    }
-
-    @Override
-    public void onConfigure(SQLiteDatabase db) {
-        super.onConfigure(db);
-        db.setForeignKeyConstraintsEnabled(true);
+        super(context, DB_NAME, null, DB_VERSION);
     }
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE danh_muc ("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "ten_danh_muc TEXT NOT NULL CHECK(length(trim(ten_danh_muc)) > 0))");
+        String sqlDanhMuc = "CREATE TABLE " + TABLE_DANH_MUC + " ("
+                + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_TEN_DANH_MUC + " TEXT NOT NULL UNIQUE)";
 
-        db.execSQL("CREATE TABLE tin_da_luu ("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "tieu_de TEXT NOT NULL CHECK(length(trim(tieu_de)) > 0), "
-                + "mo_ta TEXT, ngay_dang TEXT, link_anh TEXT, "
-                + "link_bai_viet TEXT NOT NULL UNIQUE CHECK(length(trim(link_bai_viet)) > 0), "
-                + "ngay_luu TEXT NOT NULL DEFAULT (datetime('now', 'localtime')), "
-                + "ghi_chu_ca_nhan TEXT, danh_muc_id INTEGER NOT NULL, "
-                + "FOREIGN KEY (danh_muc_id) REFERENCES danh_muc(id) ON DELETE RESTRICT)");
+        String sqlTinDaLuu = "CREATE TABLE " + TABLE_TIN_DA_LUU + " ("
+                + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_TIEU_DE + " TEXT NOT NULL, "
+                + COL_MO_TA + " TEXT, "
+                + COL_NGAY_DANG + " TEXT, "
+                + COL_LINK_ANH + " TEXT, "
+                + COL_LINK_BAI_VIET + " TEXT NOT NULL UNIQUE, "
+                + COL_NGAY_LUU + " TEXT DEFAULT (datetime('now', 'localtime')), "
+                + COL_GHI_CHU + " TEXT, "
+                + COL_DANH_MUC_ID + " INTEGER NOT NULL, "
+                + "FOREIGN KEY (" + COL_DANH_MUC_ID + ") REFERENCES " + TABLE_DANH_MUC + "(" + COL_ID + "))";
 
-        db.execSQL("CREATE INDEX idx_tin_da_luu_danh_muc ON tin_da_luu(danh_muc_id)");
+        db.execSQL(sqlDanhMuc);
+        db.execSQL(sqlTinDaLuu);
+
+        db.execSQL("INSERT INTO " +TABLE_DANH_MUC + "(" + COL_TEN_DANH_MUC + ")" + "VALUES ('Đọc sau'), ('Tin công nghệ'), ('Tài liệu học tập')");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Khi thay đổi schema, thêm migration ALTER TABLE để giữ các bài đã lưu.
-        // Phiên bản 1 là schema đầu tiên, chưa có phiên bản cũ cần chuyển đổi.
-        throw new IllegalStateException("Chưa có migration từ " + oldVersion + " đến " + newVersion);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_TIN_DA_LUU);
+        db.execSQL("DROP TABLE IF EXISTS " + TABLE_DANH_MUC);
+        onCreate(db);
     }
 }

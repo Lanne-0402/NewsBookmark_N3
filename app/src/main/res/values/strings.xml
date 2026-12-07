@@ -1,9 +1,9 @@
 <resources>
     <string name="app_name">NewsBookmark</string>
     <string name="brand_label">NEWS / BOOKMARK</string>
-    <string name="login_heading">Một nơi cho\nnhững điều đáng đọc.</string>
+    <string name="login_heading">Lưu trữ \và cập nhật báo mới.</string>
     <string name="login_subtitle">Theo dõi tin mới, giữ lại những bài viết bạn quan tâm.</string>
-    <string name="login_title">Chào mừng trở lại</string>
+    <string name="login_title">Xin chào</string>
     <string name="username">Tài khoản</string>
     <string name="password">Mật khẩu</string>
     <string name="remember_login">Ghi nhớ đăng nhập</string>
