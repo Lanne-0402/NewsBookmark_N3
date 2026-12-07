@@ -25,6 +25,7 @@ import com.ptithcm.newsbookmark_n3.model.DanhMuc;
 import com.ptithcm.newsbookmark_n3.sqlite.BaiBaoDAO;
 import com.ptithcm.newsbookmark_n3.sqlite.DanhMucDAO;
 import com.ptithcm.newsbookmark_n3.activity.DetailArticleActivity;
+import com.ptithcm.newsbookmark_n3.activity.SuaGhiChuActivity;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -66,7 +67,9 @@ public class BookmarkFragment extends Fragment {
         adapter = new BookmarkAdapter(requireContext(), baiBaoList, mapDanhMuc, new BookmarkAdapter.OnBookmarkActionListener() {
             @Override
             public void onSuaGhiChu(BaiBao baiBao) {
-                moDialogSuaGhiChu(baiBao);
+                Intent intent = new Intent(requireContext(), SuaGhiChuActivity.class);
+                intent.putExtra(BaiBao.EXTRA_BAI_BAO, baiBao);
+                startActivity(intent);
             }
 
             @Override
@@ -120,47 +123,6 @@ public class BookmarkFragment extends Fragment {
                 })
                 .setNegativeButton("Huỷ", null)
                 .show();
-    }
-
-    public void moDialogSuaGhiChu(BaiBao baiBao){
-        Spinner spDialogDanhMuc;
-        EditText edtDialogGhiChu;
-        List<DanhMuc> realDanhMuc = danhMucDAO.getAll();
-        if(realDanhMuc.isEmpty()) {
-            Toast.makeText(requireContext(), "Danh mục trống", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        View dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_sua_ghi_chu, null);
-        spDialogDanhMuc = dialogView.findViewById(R.id.spDialogDanhMuc);
-        edtDialogGhiChu = dialogView.findViewById(R.id.edtDialogGhiChu);
-
-        ArrayAdapter<DanhMuc> spinnerAdapter = new ArrayAdapter<>(
-                requireContext(),
-                android.R.layout.simple_spinner_item,
-                realDanhMuc
-        );
-        spinnerAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spDialogDanhMuc.setAdapter(spinnerAdapter);
-        for (int i = 0; i < realDanhMuc.size(); i++){
-            if(realDanhMuc.get(i).getId() == baiBao.getDanhMucId()){
-                spDialogDanhMuc.setSelection(i);
-                break;
-            }
-        }
-
-        edtDialogGhiChu.setText(baiBao.getGhiChuCaNhan() != null ? baiBao.getGhiChuCaNhan() : "");
-        new AlertDialog.Builder(requireContext()).setView(dialogView)
-                        .setPositiveButton("Lưu", ((dialog, which) -> {
-                            DanhMuc dmMoi = (DanhMuc) spDialogDanhMuc.getSelectedItem();
-                            if (dmMoi != null) {
-                                baiBaoDAO.updateGhiChu(baiBao.getId(), edtDialogGhiChu.getText().toString().trim(), dmMoi.getId());
-                                loadBaiBao();
-                                Toast.makeText(requireContext(), "Đã lưu thành công ghi chú mới", Toast.LENGTH_SHORT).show();
-                            }
-                        }))
-                        .setNegativeButton("Huỷ", null).show();
-
-
     }
 
     @Override

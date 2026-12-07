@@ -19,6 +19,7 @@ import com.ptithcm.newsbookmark_n3.R;
 public class LoginActivity extends AppCompatActivity {
     public static final String PREFS_NAME = "login_check";
     public static final String KEY_REMEMBER_LOGIN = "remember_login";
+    public static final String PREFS_ACCOUNTS = "user_account";
 
     private EditText edtUsername, edtPassword;
     private CheckBox cbRemember;
@@ -42,6 +43,7 @@ public class LoginActivity extends AppCompatActivity {
         init();
         Button btnLogin = findViewById(R.id.btnLogin);
         btnLogin.setOnClickListener(view -> login());
+        findViewById(R.id.tvDangKy).setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
     }
 
     private void init() {
@@ -68,7 +70,9 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        if (username.equals("admin") && password.equals("123456")) {
+        SharedPreferences accounts = getSharedPreferences(PREFS_ACCOUNTS, MODE_PRIVATE);
+        String savedPass = accounts.getString(username, null);
+        if (username.equals("admin") && password.equals("123456") || password.equals(savedPass)) {
             SharedPreferences preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
             preferences.edit().putBoolean(KEY_REMEMBER_LOGIN, cbRemember.isChecked()).apply();
             startActivity(new Intent(this, MainActivity.class));

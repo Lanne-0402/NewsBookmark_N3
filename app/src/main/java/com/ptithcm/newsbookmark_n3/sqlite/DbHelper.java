@@ -47,7 +47,7 @@ public class DbHelper extends SQLiteOpenHelper {
         db.execSQL(sqlDanhMuc);
         db.execSQL(sqlTinDaLuu);
 
-        db.execSQL("INSERT INTO " +TABLE_DANH_MUC + "(" + COL_TEN_DANH_MUC + ")" + "VALUES ('Đọc sau'), ('Tin công nghệ'), ('Tài liệu học tập')");
+        db.execSQL("INSERT INTO " + TABLE_DANH_MUC + " (" + COL_TEN_DANH_MUC + ") VALUES ('Đọc sau'), ('Tin công nghệ'), ('Tài liệu học tập')");
     }
 
     @Override

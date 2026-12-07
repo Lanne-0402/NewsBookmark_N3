@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Clean single-tone monochrome silhouette for Android 13+ themed icons -->
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M36,29 L57,29 L57,25 L74,25 L74,29.5 A6,6 0 0,1 78,35 L78,73 A6,6 0 0,1 72,79 L36,79 A6,6 0 0,1 30,73 L30,35 A6,6 0 0,1 36,29 Z M36,37 L55,37 L55,41 L36,41 Z M36,45 L54,45 L54,56 L36,56 Z M36,61 L72,61 L72,65 L36,65 Z M36,68.5 L64,68.5 L64,72.5 L36,72.5 Z M60,29 L60,48 L66.5,43 L73,48 L73,29 Z" />
+</vector>

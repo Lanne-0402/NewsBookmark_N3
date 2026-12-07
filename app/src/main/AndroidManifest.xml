@@ -15,8 +15,20 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.NewsBookmark_N3"
         android:usesCleartextTraffic="true">
-        <activity android:name=".activity.DetailArticleActivity" android:exported="false" />
-        <activity android:name=".activity.MainActivity" android:exported="false" />
+        <activity
+            android:name=".activity.DetailArticleActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.MainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activity.SuaGhiChuActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activity.LoginActivity"
             android:exported="true"
