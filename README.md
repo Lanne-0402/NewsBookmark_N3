@@ -1,55 +1,80 @@
-# NewsBookmark N3
+# NewsBookmark_N3
 
-Ứng dụng Android đọc tin VnExpress và quản lý bài viết đã lưu, viết bằng Java và XML theo các project thực hành của môn học.
+Ứng dụng Android đọc tin tức từ nguồn RSS VnExpress, lưu bài viết kèm ghi chú cá nhân và đọc lại ngoại tuyến bằng cơ sở dữ liệu SQLite cục bộ. Sản phẩm được thực hiện cho đồ án học phần **Phát triển ứng dụng cho các thiết bị di động** (PTIT Cơ sở tại TP. Hồ Chí Minh, Lớp `D23CQPTUD01-N`, Nhóm 3).
 
-Nhánh `han/login-navigation-online` bàn giao phần của Hân: đăng nhập, ghi nhớ đăng nhập, điều hướng ba tab, danh sách tin online và dữ liệu SQLite dùng chung. Nhánh này dựa trên bản `master` đã có model, giao diện và adapter bookmark của Toàn.
+## Tính năng chính
 
-## Chạy project
+- **Đăng nhập, đăng ký và ghi nhớ phiên**: hỗ trợ đăng ký tài khoản cục bộ, ghi nhớ phiên đăng nhập bằng `SharedPreferences` (`login_check` tách riêng khỏi `user_account`).
+- **Đọc tin trực tuyến**: tải và hiển thị danh sách bài viết theo 5 chuyên mục RSS VnExpress (*Tin mới nhất*, *Công nghệ / Số hóa*, *Kinh doanh*, *Thể thao*, *Giáo dục*) qua `Volley` + `RSS2JSON` và tải ảnh bằng `Picasso`.
+- **Đọc chi tiết và lưu ngoại tuyến**: xem bài báo trong `WebView`, phóng to/thu nhỏ cỡ chữ (`A-` / `A+`), chia sẻ liên kết hoặc mở trình duyệt ngoài, lưu toàn văn trang web dạng `.mht` (`WebView.saveWebArchive`) để đọc lại khi mất mạng.
+- **Kho tin đã lưu**: lọc theo danh mục, tìm kiếm theo tiêu đề hoặc ghi chú, chỉnh sửa ghi chú và chuyển danh mục trên màn hình riêng (`SuaGhiChuActivity`), xóa bài kèm dọn tệp `.mht`.
+- **Quản lý tủ danh mục**: xem số lượng bài theo từng danh mục, thêm/sửa/xóa danh mục và đăng xuất khỏi ứng dụng.
 
-1. Mở thư mục gốc chứa `settings.gradle` trong Android Studio.
-2. Trong SDK Manager, cài Android SDK Platform 37 và bộ công cụ mà Gradle yêu cầu.
-3. Dùng JDK 25 cho Gradle. Project khai báo toolchain 25; mã Java của ứng dụng dùng mức tương thích Java 11.
-4. Chờ Gradle Sync thành công, chọn cấu hình `app` và thiết bị Android API 27 trở lên, rồi bấm Run.
-5. Đăng nhập bằng tài khoản minh họa `admin`, mật khẩu `123456`.
+## Giao diện sản phẩm
 
-Gradle Wrapper đi kèm dùng phiên bản 9.5.0. Mỗi máy tự cấu hình đường dẫn SDK trong `local.properties`; tệp này không đưa lên GitHub.
+| Đăng nhập | Tin mới trực tuyến | Đọc chi tiết bài báo |
+| :---: | :---: | :---: |
+| <img src="screenshots/login.png" alt="Màn hình đăng nhập" width="220" /> | <img src="screenshots/home_news.png" alt="Màn hình tin mới" width="220" /> | <img src="screenshots/detail_article.png" alt="Màn hình đọc chi tiết" width="220" /> |
 
-## Chức năng hiện tại
+| Kho tin đã lưu | Sửa ghi chú & đổi danh mục | Quản lý danh mục |
+| :---: | :---: | :---: |
+| <img src="screenshots/bookmark.png" alt="Màn hình kho tin đã lưu" width="220" /> | <img src="screenshots/edit_note.png" alt="Màn hình sửa ghi chú" width="220" /> | <img src="screenshots/category.png" alt="Màn hình quản lý danh mục" width="220" /> |
 
-| Phần | Trạng thái |
-| --- | --- |
-| Đăng nhập, ghi nhớ và đăng xuất | Đã thực hiện |
-| ViewPager và BottomNavigationView | Ba tab, có khôi phục khi xoay màn hình |
-| Tin online | Năm chuyên mục, Volley lấy JSON, Picasso tải ảnh |
-| Trạng thái tải và lỗi | Báo danh sách rỗng, lỗi dữ liệu hoặc lỗi tải, có nút thử lại |
-| Mở bài đã chọn | Truyền model sang WebView cơ bản |
-| Model và DbHelper | Hai bảng, khóa ngoại, chống trùng link |
-| Bookmark | Giữ giao diện, model tương thích và adapter đã có trên `master`; phần DAO và xử lý đầy đủ tiếp tục ở nhánh của Toàn |
-| Danh mục, chia sẻ, lưu bài từ chi tiết | Lan bổ sung vào các màn hình đã có |
+## Cấu trúc dự án
 
-Kho SQLite hiện lưu thông tin bài và ghi chú. Đọc toàn văn khi mất mạng cần cơ chế lưu nội dung bổ sung; WebView tải URL gốc cần mạng.
-
-## Tài liệu cho nhóm
-
-- [Bàn giao phần Hân và quy ước dùng chung](docs/BAN_GIAO_HAN.md)
-- [Kiểm thử luồng tin online](docs/KIEM_THU_TIN_ONLINE.md)
-
-Package và application ID chung là **`com.ptithcm.newsbookmark_n3`**, theo package đã được cập nhật trên GitHub của nhóm.
-
-## Kiểm tra trước khi ghép
-
-Trên Windows, chạy từ thư mục gốc:
-
-```powershell
-.\gradlew.bat :app:assembleDebug :app:lintDebug :app:testDebugUnitTest
-.\gradlew.bat :app:connectedDebugAndroidTest
+```text
+app/src/main/
+├── AndroidManifest.xml
+├── java/com/ptithcm/newsbookmark_n3/
+│   ├── activity/
+│   │   ├── LoginActivity.java
+│   │   ├── RegisterActivity.java
+│   │   ├── MainActivity.java
+│   │   ├── DetailArticleActivity.java
+│   │   └── SuaGhiChuActivity.java
+│   ├── adapter/
+│   │   ├── ViewPagerAdapter.java
+│   │   ├── NewsOnlineAdapter.java
+│   │   ├── BookmarkAdapter.java
+│   │   └── DanhMucAdapter.java
+│   ├── fragment/
+│   │   ├── HomeNewsFragment.java
+│   │   ├── BookmarkFragment.java
+│   │   └── CategoryFragment.java
+│   ├── helper/
+│   │   └── NewsParser.java
+│   ├── model/
+│   │   ├── BaiBao.java
+│   │   └── DanhMuc.java
+│   └── sqlite/
+│       ├── DbHelper.java
+│       ├── BaiBaoDAO.java
+│       └── DanhMucDAO.java
+└── res/
+    ├── drawable/
+    ├── layout/
+    ├── menu/
+    ├── mipmap-anydpi/
+    └── values/
 ```
 
-Lệnh thứ hai cần một thiết bị hoặc máy giả lập đang mở và không bị màn hình khóa hay hộp thoại hệ thống che. Kết quả tạo tại:
+## Công nghệ sử dụng
 
-- `app/build/reports/tests/testDebugUnitTest/index.html`
-- `app/build/reports/androidTests/connected/debug/index.html`
-- `app/build/reports/lint-results-debug.html`
-- APK debug: `app/build/outputs/apk/debug/app-debug.apk`
+- **Ngôn ngữ & Giao diện**: Java 11, XML (Material 3)
+- **Android SDK & Build**: `minSdk 27` (Android 8.1), `compileSdk / targetSdk 37`, Gradle Wrapper `9.5.0`, AGP `9.3.3`
+- **Thư viện chính**: `Volley 1.2.1`, `Picasso 2.8`, `AndroidX AppCompat / Fragment / ViewPager / Material`
+- **Lưu trữ cục bộ**: `SQLite` (`NewsDatabase.db`), `SharedPreferences`, Internal Storage (`.mht`)
 
-Nhánh này giữ các test đăng nhập, điều hướng, đọc JSON và SQLite. Bộ test mô phỏng mạng cùng cấu hình chạy của bản cũ nằm ở nhánh local `codex/han-network-tests`. Dùng checklist trong tài liệu kiểm thử để kiểm tra Volley và WebView với nguồn tin thật.
+## Hướng dẫn chạy
+
+1. Mở thư mục gốc dự án trong **Android Studio** và chờ Gradle Sync hoàn tất.
+2. Chọn thiết bị thật hoặc máy ảo Android (API 27 trở lên), sau đó bấm **Run (`app`)**.
+3. Đăng nhập nhanh bằng tài khoản minh họa `admin` / `123456` hoặc tạo tài khoản mới tại màn hình **Đăng ký**.
+
+## Thành viên thực hiện (Nhóm 3)
+
+| Họ và tên | MSSV | Vai trò |
+| --- | --- | --- |
+| Lâm Quốc Toàn | N23DCPT108 | Nhóm trưởng |
+| Nông Thị Hồng Lan | N23DCPT029 | Thành viên |
+| Nguyễn Ngọc Gia Hân | N23DCPT019 | Thành viên |
