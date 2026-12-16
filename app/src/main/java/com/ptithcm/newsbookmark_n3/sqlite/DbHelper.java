@@ -20,7 +20,6 @@ public class DbHelper extends SQLiteOpenHelper {
     public static final String COL_NGAY_LUU = "ngay_luu";
     public static final String COL_GHI_CHU = "ghi_chu_ca_nhan";
     public static final String COL_DANH_MUC_ID = "danh_muc_id";
-    public static final String NGAY_LUU_FORMAT = "yyyy-MM-dd HH:mm:ss";
 
     public DbHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);

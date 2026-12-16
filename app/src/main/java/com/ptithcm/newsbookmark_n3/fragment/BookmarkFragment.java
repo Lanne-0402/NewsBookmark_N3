@@ -64,6 +64,7 @@ public class BookmarkFragment extends Fragment {
 
         baiBaoDAO = new BaiBaoDAO(requireContext());
         danhMucDAO = new DanhMucDAO(requireContext());
+
         adapter = new BookmarkAdapter(requireContext(), baiBaoList, mapDanhMuc, new BookmarkAdapter.OnBookmarkActionListener() {
             @Override
             public void onSuaGhiChu(BaiBao baiBao) {

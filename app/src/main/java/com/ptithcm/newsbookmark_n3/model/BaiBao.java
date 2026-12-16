@@ -28,14 +28,6 @@ public class BaiBao implements Serializable {
         this.linkBaiViet = linkBaiViet;
     }
 
-    // Giữ constructor đang được phần bookmark của nhóm sử dụng.
-    public BaiBao(String tieuDe, String ngayDang, String linkAnh,
-                  String linkBaiViet, String ghiChu, int danhMucId) {
-        this(tieuDe, "", ngayDang, linkAnh, linkBaiViet);
-        this.ghiChu = ghiChu;
-        this.danhMucId = danhMucId;
-    }
-
     public int getId() {
         return id;
     }
@@ -92,15 +84,6 @@ public class BaiBao implements Serializable {
         this.ngayLuu = ngayLuu;
     }
 
-    public String getGhiChu() {
-        return ghiChu;
-    }
-
-    public void setGhiChu(String ghiChu) {
-        this.ghiChu = ghiChu;
-    }
-
-    // Nhánh toan/bookmark dùng tên này; cả hai cặp hàm cùng đọc/ghi một trường.
     public String getGhiChuCaNhan() {
         return ghiChu;
     }

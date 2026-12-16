@@ -72,7 +72,7 @@ public class LoginActivity extends AppCompatActivity {
 
         SharedPreferences accounts = getSharedPreferences(PREFS_ACCOUNTS, MODE_PRIVATE);
         String savedPass = accounts.getString(username, null);
-        if (username.equals("admin") && password.equals("123456") || password.equals(savedPass)) {
+        if ((username.equals("admin") && password.equals("123456")) || password.equals(savedPass)) {
             SharedPreferences preferences = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
             preferences.edit().putBoolean(KEY_REMEMBER_LOGIN, cbRemember.isChecked()).apply();
             startActivity(new Intent(this, MainActivity.class));
